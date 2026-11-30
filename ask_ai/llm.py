@@ -1,7 +1,7 @@
 import time
+
+from config import MODEL_NAME, api_key
 from google import genai
-from config import MODEL_NAME
-from config import api_key
 
 client = genai.Client(api_key=api_key)
 

@@ -1,14 +1,11 @@
-from google import genai
-import os
 import json
-from llm import make_message
-from llm import ask
-from storage import save_chat
-from storage import load_prompt
-from storage import restore_chat
-from errors import ChatNotFoundError
-from errors import PersonaNotFoundError
-from errors import SaveError
+import os
+
+from config import PROMPTS_DIR
+from errors import ChatNotFoundError, PersonaNotFoundError, SaveError
+from google import genai
+from llm import ask, make_message
+from storage import load_prompt, restore_chat, save_chat
 
 history = []
 
@@ -58,7 +55,7 @@ if __name__ == "__main__":
                             "Entered persona is not available.\nTo check available personas, use '/personas'"
                         )
             elif parts[0] == "/personas":
-                for persona in os.listdir("./prompts"):
+                for persona in os.listdir(PROMPTS_DIR):
                     print(persona.split(".")[0])
             elif parts[0] == "/save":
                 if len(parts) != 2:
