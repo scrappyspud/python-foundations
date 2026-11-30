@@ -1,0 +1,31 @@
+import time
+from google import genai
+from config import MODEL_NAME
+from config import api_key
+
+client = genai.Client(api_key=api_key)
+
+
+def make_message(role, message):
+    return {"role": role, "parts": [{"text": message}]}
+
+
+def ask(history, system_prompt):
+    counter = 0
+    while True:
+        try:
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=history,
+                config=genai.types.GenerateContentConfig(
+                    system_instruction=system_prompt
+                ),
+            )
+            return response.text
+        except genai.errors.APIError as e:
+            if counter != 3 and e.code in (429, 500, 503):
+                print(f"Server busy, retrying in {2**counter}s")
+                time.sleep(2**counter)
+                counter += 1
+            else:
+                raise
