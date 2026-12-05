@@ -4,3 +4,4 @@ venv/
 .venv/
 .env
 chats/
+words.json
