@@ -1,6 +1,6 @@
 import pytest
 from errors import InvalidWordError
-from word_handler import add_word, validate_word
+from vocab import add_word, validate_word
 
 
 @pytest.fixture(autouse=True)

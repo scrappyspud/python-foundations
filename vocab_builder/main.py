@@ -1,8 +1,8 @@
 from errors import InvalidWordError, LookupFailedError, WordNotFoundError
+from lookup import lookup_word
 from quiz_handler import mastery, run_quiz
 from storage import load_words, save_words
-from word_handler import add_word, remove_word, validate_word
-from lookup import lookup_word
+from vocab import add_word, remove_word, validate_word
 
 
 def show_stats(words):
