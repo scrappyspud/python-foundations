@@ -1,7 +1,8 @@
 from errors import InvalidWordError, LookupFailedError, WordNotFoundError
 from quiz_handler import mastery, run_quiz
 from storage import load_words, save_words
-from word_handler import add_word, remove_word
+from word_handler import add_word, remove_word, validate_word
+from lookup import lookup_word
 
 
 def show_stats(words):
@@ -34,13 +35,17 @@ if __name__ == "__main__":
         if command == "quit":
             break
         elif command == "add":
+            word = input("Word: ")
             try:
-                word, info = add_word(words, input("Word: "))
+                word = validate_word(words, word)
+                print(f"Looking up {word}")
+                info = lookup_word(word)
+                add_word(words, word, info)
                 save_words(words)
                 print(
                     f"Added '{word}' ({info['part_of_speech']}): {info['definition']}"
                 )
-            except (InvalidWordError, WordNotFoundError, LookupFailedError) as e:
+            except (InvalidWordError, LookupFailedError, WordNotFoundError) as e:
                 print(e)
         elif command == "remove":
             try:
