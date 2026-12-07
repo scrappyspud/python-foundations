@@ -15,6 +15,15 @@ def pick_quiz_word(words):
     return random.choices(list(words), weights=weights)[0]
 
 
+def record_answer(stats, word, guess):
+    guess = guess.strip().lower()
+    stats["attempts"] += 1
+    if guess == word:
+        stats["correct"] += 1
+        return True
+    return False
+
+
 def run_quiz(words, rounds):
     if not words:
         print("Add some words first.")
@@ -24,12 +33,12 @@ def run_quiz(words, rounds):
         word = pick_quiz_word(words)
         stats = words[word]
         print(f"\n({stats['part_of_speech']}) {stats['definition']}")
-        guess = input("Which word is this? ").strip().lower()
-        stats["attempts"] += 1
-        if guess == word:
-            stats["correct"] += 1
-            score += 1
+
+        guess = input("Which word is this? ")
+
+        if record_answer(stats, word, guess):
             print("Correct!")
+            score += 1
         else:
             print(f"Not quite, it was '{word}'.")
     save_words(words)
