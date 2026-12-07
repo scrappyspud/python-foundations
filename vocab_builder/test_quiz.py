@@ -1,4 +1,4 @@
-from quiz_handler import record_answer
+from quiz import record_answer
 
 
 def test_record_answer_correct_guess():

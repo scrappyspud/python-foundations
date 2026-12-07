@@ -1,6 +1,6 @@
 from errors import InvalidWordError, LookupFailedError, WordNotFoundError
 from lookup import lookup_word
-from quiz_handler import mastery, pick_quiz_word, record_answer
+from quiz import mastery, pick_quiz_word, record_answer
 from storage import load_words, save_words
 from vocab import add_word, remove_word, validate_word
 
