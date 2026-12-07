@@ -1,6 +1,6 @@
 from errors import InvalidWordError, LookupFailedError, WordNotFoundError
 from lookup import lookup_word
-from quiz_handler import mastery, run_quiz
+from quiz import mastery, pick_quiz_word, record_answer
 from storage import load_words, save_words
 from vocab import add_word, remove_word, validate_word
 
@@ -25,6 +25,23 @@ def list_words(words):
         return
     for word in sorted(words):
         print(f"{word:<15} {mastery(words[word]):>5.0f}%  {words[word]['definition']}")
+
+
+def run_quiz(words, rounds):
+    score = 0
+    for _ in range(rounds):
+        word = pick_quiz_word(words)
+        stats = words[word]
+        print(f"\n({stats['part_of_speech']}) {stats['definition']}")
+
+        guess = input("Which word is this? ")
+
+        if record_answer(stats, word, guess):
+            print("Correct!")
+            score += 1
+        else:
+            print(f"Not quite, it was '{word}'.")
+    print(f"\nYou scored {score}/{rounds}.")
 
 
 if __name__ == "__main__":
@@ -58,6 +75,9 @@ if __name__ == "__main__":
         elif command == "list":
             list_words(words)
         elif command == "quiz":
+            if not words:
+                print("Add some words first.")
+                continue
             try:
                 rounds = int(input("How many rounds? "))
             except ValueError:
@@ -67,6 +87,7 @@ if __name__ == "__main__":
                 print("At least one round, please.")
                 continue
             run_quiz(words, rounds)
+            save_words(words)
         elif command == "stats":
             show_stats(words)
         else:
