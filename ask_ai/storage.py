@@ -40,11 +40,8 @@ def load_chat(name):
 def restore_chat(name):
     try:
         loaded_chat = load_chat(name)
-        chat_internals = (
-            load_prompt(loaded_chat["persona"]),
-            loaded_chat["persona"],
-            loaded_chat["history"],
-        )
-        return chat_internals
+        persona = loaded_chat["persona"]
+        history = loaded_chat["history"]
     except (KeyError, json.JSONDecodeError, TypeError) as e:
         raise ChatCorruptedError("Saved chat is corrupted.") from e
+    return (load_prompt(persona), persona, history)
