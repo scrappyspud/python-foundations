@@ -1,6 +1,7 @@
 import time
 
 from config import MODEL_NAME, api_key
+from errors import LLMError
 from google import genai
 
 client = genai.Client(api_key=api_key)
@@ -28,4 +29,6 @@ def ask(history, system_prompt):
                 time.sleep(2**counter)
                 counter += 1
             else:
-                raise
+                raise LLMError(
+                    f"The API service is having trouble right now, please try again. Error: {e.message}"
+                ) from e
