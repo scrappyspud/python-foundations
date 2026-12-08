@@ -16,3 +16,7 @@ class ChatNotFoundError(Exception):
 
 class ChatCorruptedError(Exception):
     pass
+
+
+class LLMError(Exception):
+    pass

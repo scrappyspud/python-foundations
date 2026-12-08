@@ -4,10 +4,10 @@ from config import PROMPTS_DIR
 from errors import (
     ChatCorruptedError,
     ChatNotFoundError,
+    LLMError,
     PersonaNotFoundError,
     SaveError,
 )
-from google import genai
 from llm import ask, make_message
 from storage import load_prompt, restore_chat, save_chat
 
@@ -96,6 +96,6 @@ if __name__ == "__main__":
                     print(response)
                     history.append(make_message("model", response))
                     print(f"Number of messages in history: {len(history)}")
-                except genai.errors.APIError as e:
-                    print(e.message)
+                except LLMError as e:
+                    print(e)
                     history.pop()
