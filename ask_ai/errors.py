@@ -12,3 +12,7 @@ class PersonaNotFoundError(Exception):
 
 class ChatNotFoundError(Exception):
     pass
+
+
+class ChatCorruptedError(Exception):
+    pass

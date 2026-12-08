@@ -1,8 +1,12 @@
-import json
 import os
 
 from config import PROMPTS_DIR
-from errors import ChatNotFoundError, PersonaNotFoundError, SaveError
+from errors import (
+    ChatCorruptedError,
+    ChatNotFoundError,
+    PersonaNotFoundError,
+    SaveError,
+)
 from google import genai
 from llm import ask, make_message
 from storage import load_prompt, restore_chat, save_chat
@@ -15,7 +19,7 @@ if __name__ == "__main__":
     try:
         system_prompt, current_persona, history = restore_chat("autosave")
         print("Last chat loaded successfully")
-    except (json.JSONDecodeError, KeyError):
+    except ChatCorruptedError:
         print("Corrupted autosaved chat. Starting a fresh conversation.")
     except ChatNotFoundError:
         print("No autosaved chat found. Starting a fresh conversation.")
@@ -77,8 +81,8 @@ if __name__ == "__main__":
                             load_name
                         )
                         print("Chat loaded successfully")
-                    except (json.JSONDecodeError, KeyError):
-                        print("Invalid JSON format. Could not load the chat.")
+                    except ChatCorruptedError:
+                        print("Saved chat is corrupted. Could not load it.")
                     except (
                         ChatNotFoundError,
                         PersonaNotFoundError,

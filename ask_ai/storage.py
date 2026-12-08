@@ -2,7 +2,12 @@ import json
 import os
 
 from config import CHATS_DIR, PROMPTS_DIR
-from errors import ChatNotFoundError, PersonaNotFoundError, SaveError
+from errors import (
+    ChatCorruptedError,
+    ChatNotFoundError,
+    PersonaNotFoundError,
+    SaveError,
+)
 
 
 def load_prompt(name):
@@ -33,9 +38,13 @@ def load_chat(name):
 
 
 def restore_chat(name):
-    loaded_chat = load_chat(name)
-    return (
-        load_prompt(loaded_chat["persona"]),
-        loaded_chat["persona"],
-        loaded_chat["history"],
-    )
+    try:
+        loaded_chat = load_chat(name)
+        chat_internals = (
+            load_prompt(loaded_chat["persona"]),
+            loaded_chat["persona"],
+            loaded_chat["history"],
+        )
+        return chat_internals
+    except (KeyError, json.JSONDecodeError, TypeError) as e:
+        raise ChatCorruptedError("Saved chat is corrupted.") from e
