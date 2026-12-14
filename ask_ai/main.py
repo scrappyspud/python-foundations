@@ -8,7 +8,7 @@ from errors import (
     PersonaNotFoundError,
     SaveError,
 )
-from llm import ask, make_message, count_tokens
+from llm import ask, count_tokens, make_message
 from storage import load_prompt, restore_chat, save_chat
 
 history = []

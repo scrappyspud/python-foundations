@@ -5,7 +5,8 @@ import pytest
 from config import MODEL_NAME
 from errors import LLMError
 from google.genai.errors import APIError
-from llm import ask, make_message, count_tokens
+from httpx2 import ConnectError
+from llm import ask, count_tokens, make_message
 
 
 def make_503():
@@ -110,5 +111,21 @@ def test_count_tokens_raises_LLMError_on_503(monkeypatch):
     mock_client = mock.Mock()
     monkeypatch.setattr(llm, "client", mock_client)
     mock_client.models.count_tokens.side_effect = make_503()
+    with pytest.raises(LLMError):
+        count_tokens([])
+
+
+def test_ask_raises_LLMError_when_no_internet(monkeypatch):
+    mock_client = mock.Mock()
+    monkeypatch.setattr(llm, "client", mock_client)
+    mock_client.models.generate_content.side_effect = ConnectError("Connection Error!")
+    with pytest.raises(LLMError):
+        ask([], None)
+
+
+def test_count_tokens_raises_LLMError_when_no_internet(monkeypatch):
+    mock_client = mock.Mock()
+    monkeypatch.setattr(llm, "client", mock_client)
+    mock_client.models.count_tokens.side_effect = ConnectError("Connection Error!")
     with pytest.raises(LLMError):
         count_tokens([])

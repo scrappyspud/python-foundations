@@ -3,6 +3,7 @@ import time
 from config import MODEL_NAME, api_key
 from errors import LLMError
 from google import genai
+from httpx2 import TransportError
 
 client = genai.Client(api_key=api_key)
 
@@ -16,6 +17,10 @@ def count_tokens(history):
         response = client.models.count_tokens(model=MODEL_NAME, contents=history)
     except genai.errors.APIError as e:
         raise LLMError("Couldn't retrieve token count for this request.") from e
+    except TransportError as e:
+        raise LLMError(
+            "Can't reach the AI service. Check your internet connection."
+        ) from e
 
     return response.total_tokens
 
@@ -41,3 +46,7 @@ def ask(history, system_prompt):
                 raise LLMError(
                     f"The API service is having trouble right now, please try again. Error: {e.message}"
                 ) from e
+        except TransportError as e:
+            raise LLMError(
+                "Can't reach the AI service. Check your internet connection."
+            ) from e
