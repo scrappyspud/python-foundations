@@ -11,6 +11,15 @@ def make_message(role, message):
     return {"role": role, "parts": [{"text": message}]}
 
 
+def count_tokens(history):
+    try:
+        response = client.models.count_tokens(model=MODEL_NAME, contents=history)
+    except genai.errors.APIError as e:
+        raise LLMError("Couldn't retrieve token count for this request.") from e
+
+    return response.total_tokens
+
+
 def ask(history, system_prompt):
     counter = 0
     while True:

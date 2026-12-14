@@ -5,7 +5,7 @@ import pytest
 from config import MODEL_NAME
 from errors import LLMError
 from google.genai.errors import APIError
-from llm import ask, make_message
+from llm import ask, make_message, count_tokens
 
 
 def make_503():
@@ -104,3 +104,11 @@ def test_ask_gives_up_after_retries_and_raises_LLMError(monkeypatch):
     assert delay_list == [1, 2, 4]
 
     assert mock_client.models.generate_content.call_args.kwargs["model"] == MODEL_NAME
+
+
+def test_count_tokens_raises_LLMError_on_503(monkeypatch):
+    mock_client = mock.Mock()
+    monkeypatch.setattr(llm, "client", mock_client)
+    mock_client.models.count_tokens.side_effect = make_503()
+    with pytest.raises(LLMError):
+        count_tokens([])

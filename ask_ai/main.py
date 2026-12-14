@@ -8,7 +8,7 @@ from errors import (
     PersonaNotFoundError,
     SaveError,
 )
-from llm import ask, make_message
+from llm import ask, make_message, count_tokens
 from storage import load_prompt, restore_chat, save_chat
 
 history = []
@@ -91,6 +91,11 @@ if __name__ == "__main__":
 
             else:
                 history.append(make_message("user", user_input))
+                try:
+                    token_count = count_tokens(history)
+                    print(f"This request: {token_count} input tokens")
+                except LLMError as e:
+                    print(e)
                 try:
                     response = ask(history, system_prompt)
                     print(response)
