@@ -1,15 +1,15 @@
 import time
 
 from errors import CorruptedNotesError, InvalidNotesNameError, NotesNotAvailableError
-from storage import load_notes, save_notes
+from storage import Note, load_notes, save_notes
 
 
-def make_note(text):
+def make_note(text: str) -> Note:
     return {"timestamp": time.time(), "note": text}
 
 
 if __name__ == "__main__":
-    notes = []
+    notes: list[Note] = []
     while True:
         user_input = input("> ")
         input_components = user_input.lower().strip().split()
