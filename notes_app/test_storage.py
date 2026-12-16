@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from config import NOTES_DIR
 from errors import CorruptedNotesError, InvalidNotesNameError, NotesNotAvailableError
-from storage import load_notes, save_notes
+from storage import Note, load_notes, save_notes
 
 
 @pytest.fixture(autouse=True)
@@ -14,7 +14,7 @@ def use_temp_folder(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 
 def test_storage_saves_and_loads_successfully() -> None:
-    notes = [
+    notes: list[Note] = [
         {"timestamp": 1797066871.273939, "note": "hello"},
         {"timestamp": 1797066872.4748755, "note": "whats up"},
     ]
