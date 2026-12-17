@@ -73,9 +73,7 @@ def test_ask_two_503s_and_then_success(monkeypatch):
     assert ask([], None) == "I don't even know what to say."
     assert mock_client.models.generate_content.call_count == 3
 
-    delay_list = []
-    for i in time_sleep_mock.call_args_list:
-        delay_list.append(i.args[0])
+    delay_list = [call.args[0] for call in time_sleep_mock.call_args_list]
 
     assert delay_list == [1, 2]
 
@@ -86,9 +84,8 @@ def test_ask_gives_up_after_retries_and_raises_LLMError(monkeypatch):
     mock_client = mock.Mock()
     time_sleep_mock = mock.Mock()
 
-    error_list = []
-    for _ in range(4):
-        error_list.append(make_503())
+    error_list = [make_503() for _ in range(4)]
+
     mock_client.models.generate_content.side_effect = error_list
     monkeypatch.setattr(llm, "client", mock_client)
     monkeypatch.setattr(llm.time, "sleep", time_sleep_mock)
@@ -98,9 +95,7 @@ def test_ask_gives_up_after_retries_and_raises_LLMError(monkeypatch):
 
     assert mock_client.models.generate_content.call_count == 4
 
-    delay_list = []
-    for i in time_sleep_mock.call_args_list:
-        delay_list.append(i.args[0])
+    delay_list = [call.args[0] for call in time_sleep_mock.call_args_list]
 
     assert delay_list == [1, 2, 4]
 
