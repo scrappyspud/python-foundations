@@ -59,8 +59,13 @@ if __name__ == "__main__":
                             "Entered persona is not available.\nTo check available personas, use '/personas'"
                         )
             elif parts[0] == "/personas":
-                for persona in os.listdir(PROMPTS_DIR):
-                    print(persona.split(".")[0])
+                personas = sorted(
+                    persona.partition(".")[0]
+                    for persona in os.listdir(PROMPTS_DIR)
+                    if persona.endswith(".txt")
+                )
+                for persona in personas:
+                    print(persona)
             elif parts[0] == "/save":
                 if len(parts) != 2:
                     print("Enter name for the saved chat (/save <name>)")
