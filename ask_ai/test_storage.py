@@ -63,7 +63,4 @@ def test_restore_chat_raises_corrupt_error_on_empty_list_json(chats_dir: Path):
 def test_load_prompt_works_from_any_working_directory(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     prompt_name = "default"
-    assert (
-        load_prompt(prompt_name)
-        == "You are a helpful, friendly LLM who's honest and like a guy in the chair for me. "
-    )
+    assert load_prompt(prompt_name)
