@@ -1,5 +1,3 @@
-import os
-
 from config import PROMPTS_DIR
 from errors import (
     ChatCorruptedError,
@@ -59,11 +57,7 @@ if __name__ == "__main__":
                             "Entered persona is not available.\nTo check available personas, use '/personas'"
                         )
             elif parts[0] == "/personas":
-                personas = sorted(
-                    persona.partition(".")[0]
-                    for persona in os.listdir(PROMPTS_DIR)
-                    if persona.endswith(".txt")
-                )
+                personas = sorted(path.stem for path in PROMPTS_DIR.glob("*.txt"))
                 for persona in personas:
                     print(persona)
             elif parts[0] == "/save":
