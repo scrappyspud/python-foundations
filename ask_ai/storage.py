@@ -1,5 +1,4 @@
 import json
-import os
 
 from config import CHATS_DIR, PROMPTS_DIR
 from errors import (
@@ -11,10 +10,11 @@ from errors import (
 
 
 def load_prompt(name):
-    if name + ".txt" not in os.listdir(PROMPTS_DIR):
+    available_prompts = {path.name for path in PROMPTS_DIR.glob("*.txt")}
+    if f"{name}.txt" not in available_prompts:
         raise PersonaNotFoundError("Persona is not available.")
-    with open(os.path.join(PROMPTS_DIR, name + ".txt")) as f:
-        return f.read()
+    prompt_path = PROMPTS_DIR / f"{name}.txt"
+    return prompt_path.read_text(encoding="utf-8")
 
 
 def save_chat(name, persona, history):
@@ -22,19 +22,21 @@ def save_chat(name, persona, history):
         raise SaveError(
             "Invalid name format for chat. Only use alphanumeric characters."
         )
-    os.makedirs(CHATS_DIR, exist_ok=True)
+    CHATS_DIR.mkdir(exist_ok=True)
+    chat_path = CHATS_DIR / f"{name}.json"
     chat = {"persona": persona, "history": history}
-    with open(os.path.join(CHATS_DIR, name + ".json"), mode="w") as f:
-        json.dump(chat, f)
+    json_chat = json.dumps(chat)
+    chat_path.write_text(json_chat, encoding="utf-8")
 
 
 def load_chat(name):
-    if not os.path.isdir(CHATS_DIR):
+    if not CHATS_DIR.is_dir():
         raise ChatNotFoundError("No chats have been saved yet.")
-    if name + ".json" not in os.listdir(CHATS_DIR):
+    available_chats = {path.name for path in CHATS_DIR.glob("*.json")}
+    if name + ".json" not in available_chats:
         raise ChatNotFoundError("No chat is saved with the entered name.")
-    with open(os.path.join(CHATS_DIR, name + ".json")) as f:
-        return json.load(f)
+    chat_path = CHATS_DIR / f"{name}.json"
+    return json.loads(chat_path.read_text(encoding="utf-8"))
 
 
 def restore_chat(name):
