@@ -1,13 +1,6 @@
-import time
-
 from errors import CorruptedNotesError, InvalidNotesNameError, NotesNotAvailableError
 from note import Note
 from storage import load_notes, save_notes
-
-
-def make_note(text: str) -> Note:
-    return Note(timestamp=time.time(), text=text)
-
 
 if __name__ == "__main__":
     notes: list[Note] = []
@@ -42,5 +35,5 @@ if __name__ == "__main__":
         elif input_components[0] == "/quit":
             break
         else:
-            note = make_note(user_input)
+            note = Note(user_input)
             notes.append(note)

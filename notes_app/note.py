@@ -1,8 +1,8 @@
-class Note:
-    def __init__(self, text: str, timestamp: float) -> None:
-        self.text = text
-        self.timestamp = timestamp
+import time
+from dataclasses import dataclass, field
 
-    def __repr__(self) -> str:
-        class_name = type(self).__name__
-        return f"{class_name}({self.text!r}, {self.timestamp!r})"
+
+@dataclass
+class Note:
+    text: str
+    timestamp: float = field(default_factory=time.time)

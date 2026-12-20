@@ -24,9 +24,7 @@ def test_storage_saves_and_loads_successfully() -> None:
         notes,
         notes_name,
     )
-    for i in range(2):
-        assert load_notes(notes_name)[i].text == notes[i].text
-        assert load_notes(notes_name)[i].timestamp == notes[i].timestamp
+    assert load_notes(notes_name) == notes
 
 
 def test_storage_bad_save_name_raises_InvalidNotesNameError() -> None:
