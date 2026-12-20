@@ -22,9 +22,14 @@ class BankAccount:
     def __str__(self):
         return f"{self.owner}: ${self.balance}"
 
+    def __repr__(self):
+        class_name = type(self).__name__
+        return f"{class_name}(owner={self.owner!r}, balance={self.balance!r})"
+
 
 if __name__ == "__main__":
     gold_bank = BankAccount("James", 2000)
+    print([gold_bank])
     print(gold_bank)
     try:
         amount_to_deposit = int(input("Enter amount to deposit: "))

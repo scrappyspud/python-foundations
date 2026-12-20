@@ -1,12 +1,6 @@
-import time
-
 from errors import CorruptedNotesError, InvalidNotesNameError, NotesNotAvailableError
-from storage import Note, load_notes, save_notes
-
-
-def make_note(text: str) -> Note:
-    return {"timestamp": time.time(), "note": text}
-
+from note import Note
+from storage import load_notes, save_notes
 
 if __name__ == "__main__":
     notes: list[Note] = []
@@ -18,8 +12,8 @@ if __name__ == "__main__":
             continue
 
         if input_components[0] == "/list":
-            for num, note in enumerate(notes):
-                print(f"Note {num + 1}: {note['note']}")
+            for num, note in enumerate(notes, start=1):
+                print(f"Note {num}: {note.text}")
         elif input_components[0] == "/save":
             if len(input_components) != 2:
                 print("format should be /save <note_name>")
@@ -41,5 +35,5 @@ if __name__ == "__main__":
         elif input_components[0] == "/quit":
             break
         else:
-            note = make_note(user_input)
+            note = Note(user_input)
             notes.append(note)
