@@ -5,7 +5,8 @@ from pathlib import Path
 import pytest
 from config import NOTES_DIR
 from errors import CorruptedNotesError, InvalidNotesNameError, NotesNotAvailableError
-from storage import Note, load_notes, save_notes
+from note import Note
+from storage import load_notes, save_notes
 
 
 @pytest.fixture(autouse=True)
@@ -15,15 +16,17 @@ def use_temp_folder(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
 
 def test_storage_saves_and_loads_successfully() -> None:
     notes: list[Note] = [
-        {"timestamp": 1797066871.273939, "note": "hello"},
-        {"timestamp": 1797066872.4748755, "note": "whats up"},
+        Note("hello", 1797066871.273939),
+        Note("whats up", 1797066872.4748755),
     ]
     notes_name = "test1"
     save_notes(
         notes,
         notes_name,
     )
-    assert load_notes(notes_name) == notes
+    for i in range(2):
+        assert load_notes(notes_name)[i].text == notes[i].text
+        assert load_notes(notes_name)[i].timestamp == notes[i].timestamp
 
 
 def test_storage_bad_save_name_raises_InvalidNotesNameError() -> None:
@@ -51,5 +54,24 @@ def test_storage_valid_json_but_is_not_list_raises_CorruptedNotesError() -> None
     with open(os.path.join(NOTES_DIR, "sample.json"), "w") as f:
         json.dump(sample_json, f)
 
+    with pytest.raises(CorruptedNotesError):
+        load_notes("sample")
+
+
+def test_storage_valid_list_but_not_dict() -> None:
+    os.makedirs(NOTES_DIR, exist_ok=True)
+    sample_json = ["Lol"]
+    with open(os.path.join(NOTES_DIR, "sample.json"), "w") as f:
+        json.dump(sample_json, f)
+
+    with pytest.raises(CorruptedNotesError):
+        load_notes("sample")
+
+
+def test_storage_note_missing_timestamp_raises_CorruptedNotesError() -> None:
+    os.makedirs(NOTES_DIR, exist_ok=True)
+    sample_json = [{"note": "hi"}]
+    with open(os.path.join(NOTES_DIR, "sample.json"), "w") as f:
+        json.dump(sample_json, f)
     with pytest.raises(CorruptedNotesError):
         load_notes("sample")
