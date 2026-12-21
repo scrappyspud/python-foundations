@@ -5,19 +5,23 @@ class InsufficientFundsError(Exception):
 class BankAccount:
     def __init__(self, owner, balance=0):
         self.owner = owner
-        self.balance = balance
+        self._balance = balance
+
+    @property
+    def balance(self):
+        return self._balance
 
     def deposit(self, amount):
         if amount <= 0:
             raise ValueError("Amount should be greater than 0.")
-        self.balance += amount
+        self._balance += amount
 
     def withdraw(self, amount):
         if amount <= 0:
             raise ValueError("Amount should be greater than 0.")
         elif self.balance < amount:
             raise InsufficientFundsError("Insufficient funds in account.")
-        self.balance -= amount
+        self._balance -= amount
 
     def __str__(self):
         return f"{self.owner}: ${self.balance}"
