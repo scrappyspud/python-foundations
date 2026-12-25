@@ -7,6 +7,35 @@ def test_new_notebook_is_empty() -> None:
     assert len(notebook) == 0
 
 
+def test_notebook_find_returns_empty_list_on_empty_notebook() -> None:
+    notebook = Notebook()
+    assert notebook.find("milk") == []
+
+
+def test_notebook_find_returns_matched_list() -> None:
+    note1 = Note("shakemilk")
+    note2 = Note("cow")
+    note3 = Note("ice cream is made up of milk.")
+    notebook = Notebook([note1, note2, note3])
+    assert notebook.find("milk") == [note1, note3]
+
+
+def test_notebook_returns_empty_list_on_no_match_found() -> None:
+    note1 = Note("shakemilk")
+    note2 = Note("cow")
+    notebook = Notebook([note1, note2])
+
+    assert notebook.find("potato") == []
+
+
+def test_notebook_return_matches_irrespective_of_typecases() -> None:
+    note1 = Note("Cows give MILK")
+    note2 = Note("MilK makes our bones strong.")
+    note3 = Note("Potato makes french fries.")
+    notebook = Notebook([note1, note2, note3])
+    assert notebook.find("milk") == [note1, note2]
+
+
 def test_add_stores_text_in_notebook() -> None:
     notebook = Notebook()
     text = "Hello there"
