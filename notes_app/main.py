@@ -10,8 +10,18 @@ if __name__ == "__main__":
         if len(input_components) == 0:
             print("Input can't be empty.")
             continue
+        if input_components[0] == "/find":
+            if len(input_components) != 2:
+                print("format should be /find <word_name>")
+            else:
+                finds = notebook.find(input_components[1])
+                if not finds:
+                    print("No matching notes")
+                else:
+                    for num, note in enumerate(finds, start=1):
+                        print(f"Note {num}: {note.text}")
 
-        if input_components[0] == "/list":
+        elif input_components[0] == "/list":
             if not notebook:
                 print("No notes found.")
             else:

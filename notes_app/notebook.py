@@ -15,3 +15,6 @@ class Notebook:
 
     def __iter__(self) -> Iterator[Note]:
         return iter(self._notes)
+
+    def find(self, word: str) -> list[Note]:
+        return [note for note in self._notes if word.lower() in note.text.lower()]
