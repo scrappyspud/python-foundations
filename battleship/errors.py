@@ -8,6 +8,3 @@ class PlacementError(BattleshipError):
 
 class InvalidShotError(BattleshipError):
     pass
-
-class ShipAlreadySunkError(BattleshipError):
-    
