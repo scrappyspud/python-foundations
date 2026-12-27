@@ -18,7 +18,7 @@ def test_ship_has_sunk_when_times_hit_equal_length_of_ship() -> None:
     ship = Ship("SS Stampy", ship_length)
     for _ in range(ship_length):
         ship.hit()
-    assert ship.is_sunk == True
+    assert ship.is_sunk is True
 
 
 def test_ship_standard_fleet_has_five_ships_and_seventeen_squares() -> None:

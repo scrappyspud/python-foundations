@@ -1,11 +1,13 @@
+import pytest
 from board import Board
 from coordinate import Coordinate
+from errors import PlacementError
 from ship import standard_fleet
 
 fleet = standard_fleet
 
 
-def test_place_ship_places_horizontal_ship():
+def test_place_ship_places_horizontal_ship() -> None:
     board = Board(10)
     ship = standard_fleet()[1]
     board.place_ship(ship, Coordinate(2, 4), True)
@@ -15,7 +17,7 @@ def test_place_ship_places_horizontal_ship():
     assert board.board[Coordinate(2, 7)] == ship
 
 
-def test_place_ship_places_vertical_ship():
+def test_place_ship_places_vertical_ship() -> None:
     board = Board(10)
     ship = standard_fleet()[1]
     board.place_ship(ship, Coordinate(2, 4), False)
@@ -23,3 +25,54 @@ def test_place_ship_places_vertical_ship():
     assert board.board[Coordinate(3, 4)] == ship
     assert board.board[Coordinate(4, 4)] == ship
     assert board.board[Coordinate(5, 4)] == ship
+
+
+def test_place_ship_at_edge_succesfully_vertical() -> None:
+    board = Board(10)
+    ship = standard_fleet()[1]
+    board.place_ship(ship, Coordinate(6, 9), False)
+    assert board.board[Coordinate(6, 9)] == ship
+    assert board.board[Coordinate(7, 9)] == ship
+    assert board.board[Coordinate(8, 9)] == ship
+    assert board.board[Coordinate(9, 9)] == ship
+
+
+def test_place_ship_at_edge_succesfully_horizontal() -> None:
+    board = Board(10)
+    ship = standard_fleet()[1]
+    board.place_ship(ship, Coordinate(9, 4), True)
+    assert board.board[Coordinate(9, 4)] == ship
+    assert board.board[Coordinate(9, 5)] == ship
+    assert board.board[Coordinate(9, 6)] == ship
+    assert board.board[Coordinate(9, 7)] == ship
+
+
+def test_place_ship_overlap_refused_and_first_ship_exists() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[1]
+    ship2 = fleet[2]
+
+    board.place_ship(ship1, Coordinate(3, 4), True)
+    with pytest.raises(PlacementError):
+        board.place_ship(ship2, Coordinate(2, 5), False)
+    assert board.board[Coordinate(3, 4)] == ship1
+    assert board.board[Coordinate(3, 5)] == ship1
+    assert board.board[Coordinate(3, 6)] == ship1
+    assert board.board[Coordinate(3, 7)] == ship1
+
+
+def test_place_ship_one_square_past_edge_horizontal_is_refused() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[1]
+    with pytest.raises(PlacementError):
+        board.place_ship(ship1, Coordinate(3, 8), True)
+
+
+def test_place_ship_one_square_past_edge_vertical_is_refused() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[1]
+    with pytest.raises(PlacementError):
+        board.place_ship(ship1, Coordinate(8, 4), False)

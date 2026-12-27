@@ -8,17 +8,17 @@ class Ship:
     def length(self) -> int:
         return self._length
 
-    @property
-    def is_sunk(self) -> bool:
-        return self.times_hit == self.length
-
     @length.setter
     def length(self, length: int) -> None:
         if length < 1:
             raise ValueError("Length can't be less than 1.")
         self._length = length
 
-    def hit(self):
+    @property
+    def is_sunk(self) -> bool:
+        return self.times_hit == self.length
+
+    def hit(self) -> None:
         self.times_hit += 1
 
 

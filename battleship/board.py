@@ -1,14 +1,12 @@
 from coordinate import Coordinate
-from errors import InvalidShotError, PlacementError
+from errors import PlacementError
 from ship import Ship
 
 
 class Board:
     def __init__(self, size: int = 10) -> None:
-        self.board = {
-            Coordinate(row + 1, col + 1): None
-            for row in range(size)
-            for col in range(size)
+        self.board: dict[Coordinate, Ship | None] = {
+            Coordinate(row, col): None for row in range(size) for col in range(size)
         }
 
         self.size = size
