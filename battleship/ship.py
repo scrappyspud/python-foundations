@@ -11,3 +11,7 @@ class Ship:
     def length(self, length: int) -> None:
         if length < 1:
             raise ValueError("Length can't be less than 1.")
+        self._length = length
+
+    def hit(self):
+        self.length -= 1
