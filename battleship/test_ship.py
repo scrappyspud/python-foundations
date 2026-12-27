@@ -1,6 +1,5 @@
 import pytest
 from ship import Ship
-from ship import standard_fleet
 
 
 def test_ship_when_length_less_than_1() -> None:
@@ -9,10 +8,9 @@ def test_ship_when_length_less_than_1() -> None:
 
 
 def test_ship_hit_records_one_hit() -> None:
-    ship_length = 4
-    ship = Ship("SS Stampy", ship_length)
+    ship = Ship("SS Stampy", 4)
     ship.hit()
-    assert ship.length == ship_length - 1
+    assert ship.times_hit == 1
 
 
 def test_ship_has_sunk_when_times_hit_equal_length_of_ship() -> None:
