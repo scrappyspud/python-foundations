@@ -1,0 +1,13 @@
+class Ship:
+    def __init__(self, name: str, length: int) -> None:
+        self.name = name
+        self.length = length
+
+    @property
+    def length(self) -> int:
+        return self._length
+
+    @length.setter
+    def length(self, length: int) -> None:
+        if length < 1:
+            raise ValueError("Length can't be less than 1.")
