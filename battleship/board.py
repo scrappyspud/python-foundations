@@ -15,13 +15,13 @@ class Board:
         if start in self.board:
             if horizontal and ship.length + start.col <= self.size:
                 for i in range(start.col, ship.length + start.col):
-                    if self.board[Coordinate(start.row, i)] != None:
+                    if self.board[Coordinate(start.row, i)] is not None:
                         raise PlacementError("Ship already exists here.")
                 for i in range(start.col, ship.length + start.col):
                     self.board[Coordinate(start.row, i)] = ship
             elif not horizontal and ship.length + start.row <= self.size:
                 for i in range(start.row, ship.length + start.row):
-                    if self.board[Coordinate(i, start.col)] != None:
+                    if self.board[Coordinate(i, start.col)] is not None:
                         raise PlacementError("Ship already exists here.")
                 for i in range(start.row, ship.length + start.row):
                     self.board[Coordinate(i, start.col)] = ship
