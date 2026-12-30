@@ -1,7 +1,7 @@
 import pytest
 from board import HIT, MISS, SUNK, Board
 from coordinate import Coordinate
-from errors import PlacementError
+from errors import PlacementError, InvalidShotError
 from ship import standard_fleet
 
 
@@ -99,3 +99,9 @@ def test_receive_shot_ship_last_square_hit_returns_sunk() -> None:
     board.place_ship(ship1, Coordinate(2, 4), True)
     assert board.receive_shot(Coordinate(2, 4)) == HIT
     assert board.receive_shot(Coordinate(2, 5)) == SUNK
+
+
+def test_receive_shot_raise_invalid_shot_error_when_off_the_board() -> None:
+    board = Board(10)
+    with pytest.raises(InvalidShotError):
+        board.receive_shot(Coordinate(2, 10))
