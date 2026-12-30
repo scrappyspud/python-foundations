@@ -4,6 +4,7 @@ from ship import Ship
 
 MISS = "miss"
 HIT = "hit"
+SUNK = "sunk"
 
 
 class Board:
@@ -34,6 +35,12 @@ class Board:
             raise PlacementError("Out of bounds.")
 
     def receive_shot(self, coordinate: Coordinate) -> str:
-        if self.board[coordinate] is None:
+        ship_to_hit = self.board[coordinate]
+        if ship_to_hit is None:
             return MISS
-        return HIT
+        else:
+            ship_to_hit.hit()
+            if ship_to_hit.is_sunk:
+                return SUNK
+            else:
+                return HIT
