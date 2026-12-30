@@ -12,7 +12,7 @@ class Board:
         self.board: dict[Coordinate, Ship | None] = {
             Coordinate(row, col): None for row in range(size) for col in range(size)
         }
-
+        self.shots_taken: set[Coordinate] = set()
         self.size = size
 
     def place_ship(self, ship: Ship, start: Coordinate, horizontal: bool) -> None:
@@ -35,15 +35,19 @@ class Board:
             raise PlacementError("Out of bounds.")
 
     def receive_shot(self, coordinate: Coordinate) -> str:
-        try:
-            ship_to_hit = self.board[coordinate]
-        except KeyError as e:
-            raise InvalidShotError("Out of bounds!") from e
-        if ship_to_hit is None:
-            return MISS
+        if coordinate in self.shots_taken:
+            raise InvalidShotError("The square was already hit.")
         else:
-            ship_to_hit.hit()
-            if ship_to_hit.is_sunk:
-                return SUNK
+            try:
+                ship_to_hit = self.board[coordinate]
+            except KeyError as e:
+                raise InvalidShotError("Out of bounds!") from e
+            self.shots_taken.add(coordinate)
+            if ship_to_hit is None:
+                return MISS
             else:
-                return HIT
+                ship_to_hit.hit()
+                if ship_to_hit.is_sunk:
+                    return SUNK
+                else:
+                    return HIT

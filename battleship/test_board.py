@@ -105,3 +105,31 @@ def test_receive_shot_raise_invalid_shot_error_when_off_the_board() -> None:
     board = Board(10)
     with pytest.raises(InvalidShotError):
         board.receive_shot(Coordinate(2, 10))
+
+
+def test_receive_shot_hit_already_hit_ship_square_raises_invalid_shot_error() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[4]
+    board.place_ship(ship1, Coordinate(2, 4), True)
+    board.receive_shot(Coordinate(2, 4))
+    with pytest.raises(InvalidShotError):
+        board.receive_shot(Coordinate(2, 4))
+
+
+def test_receive_shot_hit_already_once_hit_ship_square_keeps_times_hit_one() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[4]
+    board.place_ship(ship1, Coordinate(2, 4), True)
+    board.receive_shot(Coordinate(2, 4))
+    with pytest.raises(InvalidShotError):
+        board.receive_shot(Coordinate(2, 4))
+    assert ship1.times_hit == 1
+
+
+def test_receive_shot_hit_empty_square_twice_raises_invalid_shot_error() -> None:
+    board = Board(10)
+    board.receive_shot(Coordinate(5, 5))
+    with pytest.raises(InvalidShotError):
+        board.receive_shot(Coordinate(5, 5))
