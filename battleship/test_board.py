@@ -1,10 +1,8 @@
 import pytest
-from board import HIT, MISS, Board
+from board import HIT, MISS, SUNK, Board
 from coordinate import Coordinate
 from errors import PlacementError
 from ship import standard_fleet
-
-fleet = standard_fleet
 
 
 def test_place_ship_places_horizontal_ship() -> None:
@@ -40,11 +38,11 @@ def test_place_ship_at_edge_succesfully_vertical() -> None:
 def test_place_ship_at_edge_succesfully_horizontal() -> None:
     board = Board(10)
     ship = standard_fleet()[1]
-    board.place_ship(ship, Coordinate(9, 4), True)
-    assert board.board[Coordinate(9, 4)] == ship
-    assert board.board[Coordinate(9, 5)] == ship
+    board.place_ship(ship, Coordinate(9, 6), True)
     assert board.board[Coordinate(9, 6)] == ship
     assert board.board[Coordinate(9, 7)] == ship
+    assert board.board[Coordinate(9, 8)] == ship
+    assert board.board[Coordinate(9, 9)] == ship
 
 
 def test_place_ship_overlap_refused_and_first_ship_exists() -> None:
@@ -67,7 +65,7 @@ def test_place_ship_one_square_past_edge_horizontal_is_refused() -> None:
     fleet = standard_fleet()
     ship1 = fleet[1]
     with pytest.raises(PlacementError):
-        board.place_ship(ship1, Coordinate(3, 8), True)
+        board.place_ship(ship1, Coordinate(3, 7), True)
 
 
 def test_place_ship_one_square_past_edge_vertical_is_refused() -> None:
@@ -75,7 +73,7 @@ def test_place_ship_one_square_past_edge_vertical_is_refused() -> None:
     fleet = standard_fleet()
     ship1 = fleet[1]
     with pytest.raises(PlacementError):
-        board.place_ship(ship1, Coordinate(8, 4), False)
+        board.place_ship(ship1, Coordinate(7, 4), False)
 
 
 def test_receive_shot_empty_square_returns_miss() -> None:
@@ -92,3 +90,12 @@ def test_receive_shot_ship_square_returns_hit() -> None:
     ship1 = fleet[1]
     board.place_ship(ship1, Coordinate(2, 4), True)
     assert board.receive_shot(Coordinate(2, 4)) == HIT
+
+
+def test_receive_shot_ship_last_square_hit_returns_sunk() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[4]
+    board.place_ship(ship1, Coordinate(2, 4), True)
+    assert board.receive_shot(Coordinate(2, 4)) == HIT
+    assert board.receive_shot(Coordinate(2, 5)) == SUNK
