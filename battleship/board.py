@@ -2,6 +2,9 @@ from coordinate import Coordinate
 from errors import PlacementError
 from ship import Ship
 
+MISS = "miss"
+HIT = "hit"
+
 
 class Board:
     def __init__(self, size: int = 10) -> None:
@@ -29,3 +32,8 @@ class Board:
                 raise PlacementError("Out of bounds.")
         else:
             raise PlacementError("Out of bounds.")
+
+    def receive_shot(self, coordinate: Coordinate) -> str:
+        if self.board[coordinate] is None:
+            return MISS
+        return HIT

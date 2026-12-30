@@ -1,5 +1,5 @@
 import pytest
-from board import Board
+from board import HIT, MISS, Board
 from coordinate import Coordinate
 from errors import PlacementError
 from ship import standard_fleet
@@ -76,3 +76,19 @@ def test_place_ship_one_square_past_edge_vertical_is_refused() -> None:
     ship1 = fleet[1]
     with pytest.raises(PlacementError):
         board.place_ship(ship1, Coordinate(8, 4), False)
+
+
+def test_receive_shot_empty_square_returns_miss() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[1]
+    board.place_ship(ship1, Coordinate(2, 4), True)
+    assert board.receive_shot(Coordinate(1, 4)) == MISS
+
+
+def test_receive_shot_ship_square_returns_hit() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[1]
+    board.place_ship(ship1, Coordinate(2, 4), True)
+    assert board.receive_shot(Coordinate(2, 4)) == HIT
