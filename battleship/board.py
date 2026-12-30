@@ -12,8 +12,15 @@ class Board:
         self.board: dict[Coordinate, Ship | None] = {
             Coordinate(row, col): None for row in range(size) for col in range(size)
         }
+
         self.shots_taken: set[Coordinate] = set()
+        self.ship_count = 0
+        self.sunk_count = 0
         self.size = size
+
+    @property
+    def all_sunk(self) -> bool:
+        return self.ship_count != 0 and self.ship_count == self.sunk_count
 
     def place_ship(self, ship: Ship, start: Coordinate, horizontal: bool) -> None:
         if start in self.board:
@@ -23,12 +30,14 @@ class Board:
                         raise PlacementError("Ship already exists here.")
                 for i in range(start.col, ship.length + start.col):
                     self.board[Coordinate(start.row, i)] = ship
+                self.ship_count += 1
             elif not horizontal and ship.length + start.row <= self.size:
                 for i in range(start.row, ship.length + start.row):
                     if self.board[Coordinate(i, start.col)] is not None:
                         raise PlacementError("Ship already exists here.")
                 for i in range(start.row, ship.length + start.row):
                     self.board[Coordinate(i, start.col)] = ship
+                self.ship_count += 1
             else:
                 raise PlacementError("Out of bounds.")
         else:
@@ -48,6 +57,7 @@ class Board:
             else:
                 ship_to_hit.hit()
                 if ship_to_hit.is_sunk:
+                    self.sunk_count += 1
                     return SUNK
                 else:
                     return HIT

@@ -133,3 +133,39 @@ def test_receive_shot_hit_empty_square_twice_raises_invalid_shot_error() -> None
     board.receive_shot(Coordinate(5, 5))
     with pytest.raises(InvalidShotError):
         board.receive_shot(Coordinate(5, 5))
+
+
+def test_all_sunk_check() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship = fleet[1]
+    board.place_ship(ship, Coordinate(2, 4), True)
+    assert board.all_sunk is False
+
+
+def test_all_sunk_check_with_no_ships_should_return_false() -> None:
+    board = Board(10)
+    assert board.all_sunk is False
+
+
+def test_all_sunk_should_return_true_when_all_ships_are_sunk() -> None:
+    board = Board(10)
+    fleet = standard_fleet()
+    ship1 = fleet[1]
+    board.place_ship(ship1, Coordinate(2, 4), True)
+    ship2 = fleet[3]
+    board.place_ship(ship2, Coordinate(4, 6), True)
+    ship2 = fleet[4]
+    board.place_ship(ship2, Coordinate(7, 7), False)
+
+    board.receive_shot(Coordinate(2, 4))
+    board.receive_shot(Coordinate(2, 5))
+    board.receive_shot(Coordinate(2, 6))
+    board.receive_shot(Coordinate(2, 7))
+    board.receive_shot(Coordinate(4, 6))
+    board.receive_shot(Coordinate(4, 7))
+    board.receive_shot(Coordinate(4, 8))
+    board.receive_shot(Coordinate(7, 7))
+    board.receive_shot(Coordinate(8, 7))
+
+    assert board.all_sunk is True
